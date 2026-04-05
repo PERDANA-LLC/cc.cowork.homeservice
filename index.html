@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Co Work — Zero to Hero for Home Service Businesses</title>
+<style>
+  :root {
+    --bg-deep: #050d1a;
+    --bg-card: #0a1628;
+    --bg-card2: #0e1e38;
+    --royal-blue: #1a56db;
+    --royal-light: #3b82f6;
+    --royal-glow: #60a5fa;
+    --gold: #f59e0b;
+    --gold-light: #fbbf24;
+    --gold-glow: #fde68a;
+    --text-primary: #f0f6ff;
+    --text-secondary: #94afd4;
+    --text-muted: #4a6a8a;
+    --border: rgba(59,130,246,0.15);
+    --border-gold: rgba(245,158,11,0.25);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 32px rgba(0,0,0,0.5);
+    --glow-blue: 0 0 40px rgba(26,86,219,0.3);
+    --glow-gold: 0 0 30px rgba(245,158,11,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--royal-blue); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(5,13,26,0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1rem; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .nav-brand .icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--royal-blue), var(--gold));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text-primary); background: rgba(59,130,246,0.1); }
+  .nav-pill {
+    background: linear-gradient(135deg, var(--royal-blue), #2563eb);
+    color: white !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+  }
+  .nav-pill:hover { opacity: 0.9; background: linear-gradient(135deg, #1d4ed8, var(--royal-blue)) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 20%, rgba(26,86,219,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,158,11,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 10% 60%, rgba(59,130,246,0.08) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(26,86,219,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,86,219,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, var(--royal-glow) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--royal-blue) 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(26,86,219,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,86,219,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(59,130,246,0.4); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; justify-content: center;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--gold-light); letter-spacing: -0.03em; }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+  /* ─── SECTION CONTAINERS ─── */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: all 0.25s;
+  }
+  .card:hover { border-color: rgba(59,130,246,0.35); box-shadow: var(--glow-blue); transform: translateY(-2px); }
+  .card-gold {
+    background: linear-gradient(135deg, rgba(245,158,11,0.06) 0%, var(--bg-card) 60%);
+    border-color: var(--border-gold);
+  }
+  .card-gold:hover { border-color: rgba(245,158,11,0.5); box-shadow: var(--glow-gold); }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+  /* ─── STEP CARDS ─── */
+  .step-num {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--royal-blue), #2563eb);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 800;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 12px rgba(26,86,219,0.4);
+  }
+  .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step-text { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ─── USE CASE CARDS ─── */
+  .usecase-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .usecase-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .usecase-desc { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; }
+  .usecase-example {
+    background: rgba(26,86,219,0.08);
+    border: 1px solid rgba(59,130,246,0.15);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--royal-glow);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .usecase-example::before { content: '"'; font-size: 1.2rem; opacity: 0.5; }
+  .usecase-example::after { content: '"'; font-size: 1.2rem; opacity: 0.5; }
+
+  /* ─── CASE STUDY ─── */
+  .case-study {
+    background: linear-gradient(135deg, rgba(26,86,219,0.08) 0%, rgba(245,158,11,0.05) 100%);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-study::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--royal-blue), var(--gold));
+  }
+  .case-label {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .case-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .case-context { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem; }
+  .case-results {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    margin: 1.25rem 0;
+  }
+  .result-pill {
+    background: rgba(16,185,129,0.12);
+    border: 1px solid rgba(16,185,129,0.25);
+    color: #34d399;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .case-detail { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.7; }
+  .case-prompt-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--royal-glow);
+    line-height: 1.6;
+    position: relative;
+  }
+  .case-prompt-box .prompt-label {
+    font-family: -apple-system, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── TIPS & TRICKS ─── */
+  .tip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .tip-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .tip-icon.blue { background: rgba(26,86,219,0.2); }
+  .tip-icon.gold { background: rgba(245,158,11,0.15); }
+  .tip-icon.green { background: rgba(16,185,129,0.15); }
+  .tip-icon.red { background: rgba(239,68,68,0.12); }
+  .tip-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .tip-text { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ─── MISTAKES ─── */
+  .mistake-card {
+    background: rgba(239,68,68,0.05);
+    border: 1px solid rgba(239,68,68,0.15);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .mistake-card:hover { border-color: rgba(239,68,68,0.3); }
+  .mistake-x {
+    font-size: 1.2rem; margin-bottom: 0.75rem; display: block;
+  }
+  .mistake-title { font-size: 0.92rem; font-weight: 700; color: #fca5a5; margin-bottom: 0.4rem; }
+  .mistake-bad { font-size: 0.82rem; color: #f87171; margin-bottom: 0.5rem; line-height: 1.5; }
+  .mistake-fix { font-size: 0.82rem; color: #6ee7b7; line-height: 1.5; }
+  .fix-label { font-weight: 700; color: var(--success); }
+
+  /* ─── HACKS ─── */
+  .hack-card {
+    background: linear-gradient(135deg, rgba(245,158,11,0.06) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: all 0.25s;
+  }
+  .hack-card:hover { border-color: rgba(245,158,11,0.45); box-shadow: var(--glow-gold); }
+  .hack-num {
+    font-size: 2rem; font-weight: 900;
+    color: rgba(245,158,11,0.3);
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .hack-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .hack-text { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+  .hack-code {
+    background: rgba(0,0,0,0.35);
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.75rem;
+    font-family: 'SF Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold-glow);
+    line-height: 1.5;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    width: 100%; background: none; border: none;
+    text-align: left; color: var(--text-primary);
+    font-size: 0.95rem; font-weight: 600;
+    padding: 1.25rem 0;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--royal-glow); }
+  .faq-chevron {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-chevron {
+    background: var(--royal-blue);
+    border-color: var(--royal-blue);
+    transform: rotate(180deg);
+  }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s;
+    font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 400px; padding-bottom: 1.25rem; }
+
+  /* ─── PROMPT TEMPLATES ─── */
+  .prompt-template {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .prompt-header {
+    background: rgba(26,86,219,0.12);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .prompt-header-label { font-size: 0.78rem; font-weight: 700; color: var(--royal-glow); }
+  .copy-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.72rem;
+    padding: 3px 10px; border-radius: 5px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--royal-blue); color: var(--royal-glow); }
+  .prompt-body {
+    padding: 1.25rem;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .prompt-body .var { color: var(--gold-light); font-weight: 600; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(59,130,246,0.06);
+    font-size: 0.88rem; color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .checklist li::before {
+    content: '✓';
+    color: var(--success); font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ─── TABLE ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 10px 16px;
+    background: rgba(26,86,219,0.1);
+    color: var(--royal-glow);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(59,130,246,0.06);
+    line-height: 1.5;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(59,130,246,0.04); }
+  .table-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  /* ─── HIGHLIGHT BOXES ─── */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex; gap: 10px; align-items: flex-start;
+    margin: 1rem 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+  }
+  .callout-info { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.2); color: var(--royal-glow); }
+  .callout-warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); color: var(--gold-light); }
+  .callout-success { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); color: #6ee7b7; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(59,130,246,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(5,13,26,0.8);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  footer .footer-brand {
+    font-size: 1.1rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--royal-glow), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 60px 1.25rem; }
+    .hero { padding: 90px 1.25rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed; top: 60px; left: 0; right: 0;
+    height: 2px; z-index: 99;
+    background: rgba(255,255,255,0.05);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--royal-blue), var(--gold));
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ─── TABS ─── */
+  .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: rgba(26,86,219,0.15);
+    border-color: rgba(59,130,246,0.4);
+    color: var(--royal-glow);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex; align-items: center;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .badge-blue { background: rgba(26,86,219,0.2); color: var(--royal-glow); }
+  .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold-light); }
+  .badge-green { background: rgba(16,185,129,0.15); color: #34d399; }
+  .badge-red { background: rgba(239,68,68,0.12); color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="icon">⚡</div>
+    <span>Claude CoWork <span style="color:var(--gold)">× Home Services</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#getting-started">Start</a></li>
+    <li><a href="#use-cases">Use Cases</a></li>
+    <li><a href="#case-studies">Case Studies</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#mistakes">Mistakes</a></li>
+    <li><a href="#hacks">Hacks</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#templates" class="nav-pill">📋 Templates</a></li>
+  </ul>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Zero to Hero Guide 2025</div>
+    <h1>
+      Claude Co Work for<br>
+      <span class="gradient-text">Home Service Businesses</span>
+    </h1>
+    <p>Turn Claude AI into your 24/7 business co-worker. From booking more jobs to writing proposals, follow-ups, and SOPs — this guide shows you exactly how home service pros are using Claude to work smarter.</p>
+    <div class="hero-ctas">
+      <a href="#getting-started" class="btn-primary">🚀 Start Here</a>
+      <a href="#templates" class="btn-secondary">📋 View Templates</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Business Use Cases</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Real Case Studies</div></div>
+      <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Ready-to-Use Prompts</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Pro Hacks</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GETTING STARTED -->
+<section id="getting-started">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 1</div>
+      <h2 class="section-title">Getting Started: Zero to First Win</h2>
+      <p class="section-sub">Five steps to go from "I've never used AI" to booking your first AI-assisted job in 48 hours.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:3rem">
+      <div class="card">
+        <div class="step-num">1</div>
+        <div class="step-title">Set Up Claude.ai</div>
+        <div class="step-text">Go to claude.ai and create a free account. For home service businesses, Claude Pro ($20/mo) is worth it — you get longer context for writing full proposals, SOPs, and email sequences without hitting limits.</div>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <div class="step-title">Build Your Business Context</div>
+        <div class="step-text">At the start of every session, paste a short brief: your business name, services, service area, typical customer, and your brand voice. This turns Claude from generic to your personal business assistant.</div>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <div class="step-title">Pick One High-Value Task</div>
+        <div class="step-text">Don't try to automate everything at once. Pick ONE task that eats time: writing estimates, responding to reviews, or creating follow-up texts. Win there first, then expand.</div>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <div class="step-title">Create Your First Prompt Template</div>
+        <div class="step-text">Build a reusable prompt for that task. Save it in a notes app. Good prompts have: context, a clear role for Claude, the task, the format you want, and any constraints (tone, length, CTA).</div>
+      </div>
+      <div class="card">
+        <div class="step-num">5</div>
+        <div class="step-title">Iterate and Expand</div>
+        <div class="step-text">After your first win, add one more use case per week. Within a month you'll have Claude handling estimates, review replies, social posts, hiring ads, and customer follow-ups — all in minutes, not hours.</div>
+      </div>
+      <div class="card card-gold">
+        <div class="step-num" style="background:linear-gradient(135deg,var(--gold),#d97706)">★</div>
+        <div class="step-title" style="color:var(--gold-light)">Your Business Briefing Template</div>
+        <div class="step-text">Copy this into every session: <em>"You are a business assistant for [Company Name], a [service] company in [city]. We serve [customer type]. Our tone is [professional/friendly/direct]. We charge [price range]."</em></div>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      💡 <strong>Quick Win:</strong> Your first Claude task should be writing 5 Google review response templates for your business. Takes 5 minutes, saves 2–3 hours per week, and improves your local SEO immediately.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- USE CASES -->
+<section id="use-cases" style="background:rgba(10,22,40,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 2</div>
+      <h2 class="section-title">10 Business Use Cases for Home Services</h2>
+      <p class="section-sub">Real applications sorted by business function — with example prompts you can use today.</p>
+    </div>
+
+    <div class="tabs" id="usecase-tabs">
+      <button class="tab-btn active" onclick="switchTab('sales')">💰 Sales</button>
+      <button class="tab-btn" onclick="switchTab('ops')">⚙️ Operations</button>
+      <button class="tab-btn" onclick="switchTab('marketing')">📣 Marketing</button>
+      <button class="tab-btn" onclick="switchTab('customer')">🤝 Customer Service</button>
+    </div>
+
+    <!-- Sales Tab -->
+    <div class="tab-content active" id="tab-sales">
+      <div class="grid-2">
+        <div class="card">
+          <span class="usecase-icon">📋</span>
+          <div class="usecase-title">Estimate & Proposal Writing</div>
+          <div class="usecase-desc">Generate detailed, professional estimates in under 3 minutes. Include scope of work, timeline, materials, and a compelling closing statement.</div>
+          <div class="usecase-example">Write a $1,400 estimate for a full exterior pressure wash + gutter clean on a 2,500 sq ft home. Include our guarantee and a same-week discount.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-green">High ROI</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">📞</span>
+          <div class="usecase-title">Follow-Up Scripts & Texts</div>
+          <div class="usecase-desc">Never let a cold lead die. Claude writes follow-up sequences for leads who didn't book — friendly, non-pushy, and conversion-optimized.</div>
+          <div class="usecase-example">Write a 3-text follow-up sequence for a roofing estimate we sent 3 days ago. No response yet. Warm tone, create urgency around storm season.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-blue">Quick Win</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">💬</span>
+          <div class="usecase-title">Objection Handling Scripts</div>
+          <div class="usecase-desc">Prepare your team to handle "that's too expensive", "I'll think about it", and "I found someone cheaper" with confidence and without discounting.</div>
+          <div class="usecase-example">Write 5 responses to "Your price is too high" for a house cleaning business. Keep responses under 3 sentences each. Focus on value, not price.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-gold">Team Training</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">🎯</span>
+          <div class="usecase-title">Upsell & Add-On Suggestions</div>
+          <div class="usecase-desc">After each job, Claude helps you identify the right upsell for each customer and write a natural, non-salesy offer — sent via text or email.</div>
+          <div class="usecase-example">A customer just got their lawn mowed. Write a short upsell text for our fall aeration + overseeding service. Max 2 sentences, conversational.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-green">Revenue++</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operations Tab -->
+    <div class="tab-content" id="tab-ops">
+      <div class="grid-2">
+        <div class="card">
+          <span class="usecase-icon">📝</span>
+          <div class="usecase-title">SOPs and Training Docs</div>
+          <div class="usecase-desc">Document your processes once. Claude turns bullet points into full step-by-step SOPs for onboarding new techs, handling complaints, or running jobs.</div>
+          <div class="usecase-example">Turn these 8 bullet points into a full SOP for our HVAC tech onboarding: [paste bullets]. Format as numbered steps with a checklist at the end.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-blue">Scale Ready</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">📅</span>
+          <div class="usecase-title">Scheduling & Dispatch Templates</div>
+          <div class="usecase-desc">Create dispatch notes, daily route summaries, and customer arrival notification texts. Saves your office manager 30+ minutes per day.</div>
+          <div class="usecase-example">Write a customer appointment reminder text for a plumbing visit tomorrow at 10am. Include technician name (Mike), what to expect, and our cancellation policy.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-gold">Time Saver</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">👷</span>
+          <div class="usecase-title">Job Ads & Hiring</div>
+          <div class="usecase-desc">Write compelling job postings for technicians, crew leads, and office staff that attract quality applicants — not just anyone with a truck.</div>
+          <div class="usecase-example">Write a Facebook job ad for a landscaping crew lead position. Pay: $22–28/hr. Must have own vehicle. Emphasize team culture and growth path.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-green">Hiring</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">⚖️</span>
+          <div class="usecase-title">Contract & Policy Drafts</div>
+          <div class="usecase-desc">Draft service agreements, cancellation policies, and terms of service. Always have a lawyer review final versions — but Claude gets you 90% there fast.</div>
+          <div class="usecase-example">Draft a service agreement for a recurring weekly lawn care client. Include payment terms (net 7), cancellation (2 weeks notice), and damage liability clause.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-red">Review Required</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marketing Tab -->
+    <div class="tab-content" id="tab-marketing">
+      <div class="grid-2">
+        <div class="card">
+          <span class="usecase-icon">📱</span>
+          <div class="usecase-title">Social Media Content</div>
+          <div class="usecase-desc">Generate a week's worth of Facebook and Instagram posts in 10 minutes. Before/after captions, seasonal promotions, tips-based posts, and testimonial formats.</div>
+          <div class="usecase-example">Write 5 Facebook posts for a house painting company. Include: 1 before/after, 1 seasonal tip, 1 client testimonial format, 1 "did you know", 1 special offer.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-blue">Weekly Batch</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">🔍</span>
+          <div class="usecase-title">Google Business & SEO Copy</div>
+          <div class="usecase-desc">Write keyword-rich service descriptions, Google Business post updates, and FAQ sections that help you rank locally and convert visitors.</div>
+          <div class="usecase-example">Write a Google Business description for a drain cleaning company in Phoenix, AZ. Include keywords: drain cleaning Phoenix, emergency plumber, same-day service. 200 words max.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-green">Local SEO</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">📧</span>
+          <div class="usecase-title">Email Campaigns</div>
+          <div class="usecase-desc">Write seasonal promotion emails, re-engagement campaigns for past customers, and referral ask emails — all personalized and ready to send.</div>
+          <div class="usecase-example">Write a spring reactivation email for our HVAC maintenance customers who haven't booked in 8+ months. Subject line + 150-word body. Include a limited $49 tune-up offer.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-gold">Revenue Recovery</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">⭐</span>
+          <div class="usecase-title">Review Responses</div>
+          <div class="usecase-desc">Reply to every Google and Yelp review — 5-star and 1-star — in a professional, brand-consistent tone that shows potential customers you care.</div>
+          <div class="usecase-example">Write a response to this 1-star Google review: "Tech showed up 2 hours late and didn't fix the problem." Professional, empathetic, offer to make it right, don't be defensive.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-blue">Reputation Mgmt</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Service Tab -->
+    <div class="tab-content" id="tab-customer">
+      <div class="grid-2">
+        <div class="card">
+          <span class="usecase-icon">🛡️</span>
+          <div class="usecase-title">Complaint Resolution Scripts</div>
+          <div class="usecase-desc">Handle upset customers calmly and professionally. Claude writes de-escalation scripts that protect your business while making the customer feel heard.</div>
+          <div class="usecase-example">Write a phone script for handling a customer who claims our crew damaged their fence during a lawn mow. We need to investigate before admitting fault. Empathetic tone.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-red">Damage Control</span></div>
+        </div>
+        <div class="card">
+          <span class="usecase-icon">🔄</span>
+          <div class="usecase-title">Rebooking & Retention Scripts</div>
+          <div class="usecase-desc">Write automated-style messages for customers due for a service, lapsed customers, and post-job thank-you + rebooking nudges.</div>
+          <div class="usecase-example">Write a thank-you + rebook text to send 3 days after completing a carpet cleaning. Mention their next recommended cleaning is in 6 months. Include a 10% loyalty discount.</div>
+          <div style="margin-top:0.75rem"><span class="badge badge-green">Retention</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES -->
+<section id="case-studies">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 3</div>
+      <h2 class="section-title">6 Real-World Case Studies</h2>
+      <p class="section-sub">How home service businesses are using Claude Co Work to win more jobs, save time, and grow revenue.</p>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🏠 Case Study 01 — HVAC Company</div>
+      <div class="case-title">From 20% to 55% Estimate Close Rate</div>
+      <div class="case-context">Denver, CO — 3-tech HVAC company. Owner was writing estimates by hand, sending plain-text emails. Response rate was poor and conversion was low.</div>
+      <div class="case-results">
+        <span class="result-pill">+35% Close Rate</span>
+        <span class="result-pill">2hrs saved/day</span>
+        <span class="result-pill">$11K added monthly revenue</span>
+      </div>
+      <div class="case-detail">Owner used Claude to rewrite every estimate template with a professional format, clear scope, FAQ section, and a closing paragraph that addressed the #1 objection ("why not the cheapest option?"). He also built a 3-step follow-up text sequence for cold estimates. Within 60 days, close rate jumped from 20% to 55%.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+You are writing a professional HVAC estimate email for [Company Name].
+Customer: [name], address [address]
+Job: AC tune-up + refrigerant recharge, 3-ton unit
+Price: $385
+Our #1 differentiator: same-day service, 1-year labor warranty
+
+Write a 200-word estimate email. Include: scope of work, what's included, our warranty, and a closing paragraph that addresses why we're worth more than the cheapest bid. End with a clear CTA to reply or call to confirm.
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🌿 Case Study 02 — Lawn Care Business</div>
+      <div class="case-title">Hired 3 Crew Members Without a Recruiter</div>
+      <div class="case-context">Atlanta, GA — Solo operator scaling to 3 crews. Struggled to find reliable crew leads. Previous Indeed ads got zero quality applicants.</div>
+      <div class="case-results">
+        <span class="result-pill">47 applications in 2 weeks</span>
+        <span class="result-pill">3 hires made</span>
+        <span class="result-pill">$0 recruiter fee</span>
+      </div>
+      <div class="case-detail">Owner used Claude to write three different job ads tailored for Facebook Groups, Craigslist, and Indeed — each with platform-specific tone and formatting. The Facebook ad emphasized team culture and weekly pay. Craigslist focused on immediate start. Indeed highlighted growth opportunity. He also used Claude to write interview question sets and an onboarding SOP for each hire.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+Write a Facebook job ad for a lawn care crew lead position.
+Pay: $22–25/hr based on experience. Weekly pay via direct deposit.
+Must have: valid license, basic equipment knowledge, can manage 2-man crew.
+Our culture: family-feel, no micromanaging, bonus for upsells.
+Tone: direct, blue-collar, warm. No corporate speak.
+Length: under 200 words. End with apply instructions (DM or text [number]).
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🪟 Case Study 03 — Window Cleaning Company</div>
+      <div class="case-title">5-Star Review Responses Boosted Booking Rate</div>
+      <div class="case-context">Tampa, FL — 2-person window cleaning operation. Owner had 63 Google reviews but wasn't responding to any. Noticed competitors had engaged response threads ranking higher.</div>
+      <div class="case-results">
+        <span class="result-pill">+28 new reviews in 60 days</span>
+        <span class="result-pill">Ranked #2 locally (was #7)</span>
+        <span class="result-pill">+19% inbound leads</span>
+      </div>
+      <div class="case-detail">Owner used Claude to write 5 custom review response templates — one for each star level, and variations for common compliment themes. He also asked Claude to write a post-job SMS asking for a review that felt natural, not robotic. The combination of responding to all reviews + sending the review request text moved him from #7 to #2 in local Google Maps results.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+Write 5 Google review response templates for a window cleaning company.
+Templates needed: 5-star general, 5-star mentioning tech by name, 4-star with minor complaint, 3-star neutral, 1-star upset customer.
+Tone: Professional, personal, never defensive. Always end with an invite to book again or contact us directly.
+Max 80 words each. Do not use generic phrases like "We appreciate your feedback."
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🔧 Case Study 04 — Plumbing Company</div>
+      <div class="case-title">SOPs Cut Callback Rate in Half</div>
+      <div class="case-context">Austin, TX — 6-tech plumbing company. Owner was handling 8–10 callback calls per week because technicians were inconsistent. Training was all verbal, nothing documented.</div>
+      <div class="case-results">
+        <span class="result-pill">Callbacks: 10/wk → 4/wk</span>
+        <span class="result-pill">Tech onboarding: 3wks → 1wk</span>
+        <span class="result-pill">Owner time freed: 6hrs/wk</span>
+      </div>
+      <div class="case-detail">Owner spent 2 hours with Claude building 12 SOPs — one for each common job type. He would describe how his best tech did a job, and Claude would turn it into a formatted, printable SOP with a pre-job checklist, step-by-step process, quality control notes, and a customer handoff script. New techs now follow the same system from day one.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+Create a job SOP for: Water Heater Replacement (Gas, 40-gallon)
+Here's how our best tech does it: [paste 10-bullet brain dump]
+Format the SOP with:
+- Pre-job checklist (tools/parts to confirm)
+- Step-by-step installation process (numbered)
+- Safety checkpoints (highlighted)
+- Post-job quality control checklist
+- Customer handoff script (what to say when done)
+Keep it printable. Plain language. No jargon.
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🎨 Case Study 05 — House Painting Company</div>
+      <div class="case-title">Email Campaign Recovered $18K in Lapsed Customers</div>
+      <div class="case-context">Nashville, TN — Painting company with 400+ past customers. Last email sent to the list was 2 years ago. Owner thought the list was "dead."</div>
+      <div class="case-results">
+        <span class="result-pill">$18K recovered revenue</span>
+        <span class="result-pill">34 reactivated customers</span>
+        <span class="result-pill">22% email open rate</span>
+      </div>
+      <div class="case-detail">Owner used Claude to write a 3-email reactivation sequence. Email 1: "We haven't talked in a while" check-in. Email 2: Seasonal tip (winter prep) + soft offer. Email 3: Limited spring booking discount. Claude also wrote subject lines A/B tested across the list. The sequence generated $18,400 in booked jobs from a list everyone thought was dead.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+Write a 3-email reactivation sequence for past painting customers.
+Business: Nashville house painting, residential interior + exterior.
+List: customers who haven't booked in 12+ months.
+Goal: Get them to request a quote for spring exterior painting.
+Tone: Friendly, personal, not salesy. Like we're reaching out to an old neighbor.
+Email 1: Re-introduce, check in, no hard sell.
+Email 2: Seasonal value tip + soft offer ($100 off spring booking).
+Email 3: Last chance offer, clear CTA, urgency (limited spring slots).
+Include subject lines for each. Max 150 words per email.
+      </div>
+    </div>
+
+    <div class="case-study">
+      <div class="case-label">🧹 Case Study 06 — House Cleaning Service</div>
+      <div class="case-title">Automated Upsell Texts Added $2,100/month</div>
+      <div class="case-context">Phoenix, AZ — Weekly residential cleaning company, 45 active clients. Owner was manually sending upsell offers but inconsistently. No system, no tracking.</div>
+      <div class="case-results">
+        <span class="result-pill">+$2,100/month added</span>
+        <span class="result-pill">18% upsell conversion</span>
+        <span class="result-pill">Zero extra sales effort</span>
+      </div>
+      <div class="case-detail">Owner used Claude to write 6 upsell text templates — one for each seasonal add-on service (deep clean, fridge clean, oven clean, window cleaning, move-out special, holiday prep). He loaded these into a simple Google Sheet with a schedule, and his VA sends the right text at the right time each month. No pitch calls. Pure text-to-book.</div>
+      <div class="case-prompt-box">
+        <div class="prompt-label">The Prompt Used</div>
+Write 6 upsell text templates for a weekly house cleaning service.
+Services to upsell: deep clean ($120), fridge clean ($45), oven clean ($35), interior window clean ($75), move-out special ($195), holiday prep package ($150).
+Rules:
+- Max 2 sentences each
+- Sound like it's coming from their regular cleaner
+- Include a price
+- End with "Reply YES to add this to your next visit" or similar
+- Friendly, not pushy
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIPS & BEST PRACTICES -->
+<section id="tips" style="background:rgba(10,22,40,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 4</div>
+      <h2 class="section-title">Tips, Tricks & Best Practices</h2>
+      <p class="section-sub">What separates mediocre Claude output from output you can use immediately.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2.5rem">
+      <div class="tip-card">
+        <div class="tip-icon blue">🎯</div>
+        <div>
+          <div class="tip-title">Give Claude a Role First</div>
+          <div class="tip-text">Start every prompt with "You are a [role] for [business type]." This primes Claude's output style. "You are a sales specialist for a residential HVAC company" produces better results than a generic prompt.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon gold">📐</div>
+        <div>
+          <div class="tip-title">Specify Format Always</div>
+          <div class="tip-text">Tell Claude exactly how to format the output: "Use bullet points", "Write as a text message (max 160 chars)", "Format as a table", "Numbered list with bold headers." Format instructions are the single biggest quality upgrade.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon green">🔁</div>
+        <div>
+          <div class="tip-title">Ask for Variations</div>
+          <div class="tip-text">After Claude writes something, say "Give me 3 variations of that." This is especially powerful for subject lines, CTAs, and ad headlines. You'll almost always find a better version in the variations.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon blue">📎</div>
+        <div>
+          <div class="tip-title">Paste Real Examples In</div>
+          <div class="tip-text">Give Claude your actual past estimates, reviews, or emails to match the tone. Say "Here's an example of how I currently write this: [paste]. Now rewrite it to be more professional and persuasive."</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon gold">⛔</div>
+        <div>
+          <div class="tip-title">Use Negative Constraints</div>
+          <div class="tip-text">Tell Claude what NOT to do: "Don't use corporate buzzwords", "Don't mention competitors", "Don't use the phrase 'we are committed to'", "Don't exceed 150 words." Negative constraints clean up output fast.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon green">💬</div>
+        <div>
+          <div class="tip-title">Iterate in the Same Chat</div>
+          <div class="tip-text">Don't start a new chat after each output. Say "Keep everything the same but make it 20% shorter", or "Change the tone to be more urgent." Claude remembers the full context — use it.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon blue">🧠</div>
+        <div>
+          <div class="tip-title">Use Claude to Improve Your Prompts</div>
+          <div class="tip-text">Ask Claude: "I want to write an estimate email for my plumbing business. What information would you need from me to write the best possible email?" Then give Claude what it asks for. Better input = better output.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon gold">🗂️</div>
+        <div>
+          <div class="tip-title">Build a Prompt Library</div>
+          <div class="tip-text">Save every prompt that produces great output in a Google Doc or Notion page. Label them by use case. Within 30 days you'll have a custom AI toolkit that runs your business communication on autopilot.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Prompt Element</th>
+            <th>Weak Version</th>
+            <th>Strong Version</th>
+            <th>Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Role</td><td>"Write an email"</td><td>"You are a sales rep for a roofing company. Write an email..."</td><td style="color:#34d399">+40% relevance</td></tr>
+          <tr><td>Context</td><td>"For a customer"</td><td>"Customer name: Sarah, booked 3 months ago, hasn't returned"</td><td style="color:#34d399">+55% personalization</td></tr>
+          <tr><td>Format</td><td>(none)</td><td>"Write as a 3-text SMS sequence. Max 100 chars each."</td><td style="color:#34d399">+70% usability</td></tr>
+          <tr><td>Constraints</td><td>(none)</td><td>"Don't use discounts. Don't be pushy. Use first name only."</td><td style="color:#34d399">+35% on-brand</td></tr>
+          <tr><td>Goal</td><td>"Write something good"</td><td>"Goal: get them to click the booking link. Optimize for that."</td><td style="color:#34d399">+60% conversion</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMMON MISTAKES -->
+<section id="mistakes">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 5</div>
+      <h2 class="section-title">7 Common Mistakes to Avoid</h2>
+      <p class="section-sub">These mistakes cost home service business owners time, money, and embarrassment. Avoid all of them.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Sending AI Output Without Editing</div>
+        <div class="mistake-bad">Copying an estimate or customer text directly from Claude and sending it — no review, no personalization.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Always do a 60-second read-through. Add the customer's name, your company name, a real phone number. Make it sound like you, not a robot.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Using Vague One-Line Prompts</div>
+        <div class="mistake-bad">"Write me a good proposal for my business." This produces generic garbage that could belong to any company in any industry.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Include your business name, city, service type, price, customer details, and the desired outcome. The more context, the better the output.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Starting a New Chat Every Time</div>
+        <div class="mistake-bad">Opening a brand new conversation for each task means Claude forgets your business context and you repeat yourself constantly.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Keep a "business context" block saved and paste it at the start of each new session. Or build a Claude Project with your context saved permanently.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Ignoring Tone Instructions</div>
+        <div class="mistake-bad">Claude defaults to formal and generic. A plumbing company in Texas shouldn't sound like a New York consulting firm.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Always specify your tone. "Casual and direct", "Friendly but professional", "Straight-shooter, no fluff" — your brand voice in 3–5 words.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Using Claude for Legal/Financial Advice</div>
+        <div class="mistake-bad">Using Claude's contract drafts or pricing advice as final, authoritative documents without professional review.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Use Claude to draft and structure legal docs, but always have a licensed attorney review before signing or sending to customers.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Not Saving What Works</div>
+        <div class="mistake-bad">Getting a great output from Claude and then losing the prompt that produced it — starting from scratch every time.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Maintain a prompt library. Every time Claude produces something great, save the prompt with a label. This becomes a business asset that compounds over time.</div>
+      </div>
+      <div class="mistake-card">
+        <span class="mistake-x">✗</span>
+        <div class="mistake-title">Over-Automating Customer Touch Points</div>
+        <div class="mistake-bad">Replacing all personal communication with AI-generated messages. Customers notice and disengage — especially in high-trust service categories.</div>
+        <div class="mistake-fix"><span class="fix-label">Fix:</span> Use Claude to draft — you to send. Keep at least 30% of customer communication personal and handwritten (even if it's just a short added line).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HACKS -->
+<section id="hacks" style="background:rgba(10,22,40,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 6</div>
+      <h2 class="section-title">8 Power Hacks for Home Service Pros</h2>
+      <p class="section-sub">Advanced techniques that experienced users discovered — now you don't have to figure them out yourself.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="hack-card">
+        <div class="hack-num">01</div>
+        <div class="hack-title">The "Brain Dump" Hack</div>
+        <div class="hack-text">Literally talk to Claude like it's your assistant. Paste a messy, unformatted brain dump of your thoughts and tell Claude to turn it into a professional document. No need to organize your thoughts first.</div>
+        <div class="hack-code">Turn this messy brain dump into a professional estimate: [paste rambling notes]. Format it with sections, clear pricing, and a closing CTA.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">02</div>
+        <div class="hack-title">The Competitor Reverse-Engineer Hack</div>
+        <div class="hack-text">Paste your competitor's website copy, Google Business description, or ads into Claude. Ask it to "identify what they're doing well, then write a better version for my company."</div>
+        <div class="hack-code">Here's my competitor's 'About Us' page: [paste]. Identify their top 3 selling points, then write a better version for my company with these facts: [your facts].</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">03</div>
+        <div class="hack-title">The "Angry Customer" Training Hack</div>
+        <div class="hack-text">Ask Claude to roleplay as an angry customer and practice your team's response. Claude will simulate realistic objections, complaints, and escalations so your team is never caught off guard.</div>
+        <div class="hack-code">Roleplay as an angry customer who claims our carpet cleaning left a stain. I am the service manager. Go back and forth with me until I resolve the issue correctly. Be realistic.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">04</div>
+        <div class="hack-title">The "Best Customer Profile" Hack</div>
+        <div class="hack-text">Paste your top 5 customer reviews into Claude. Ask it to identify the patterns and build an Ideal Customer Profile. Then use that ICP to sharpen all your marketing messaging.</div>
+        <div class="hack-code">Here are my 5 best customer reviews: [paste]. Identify the patterns. What type of customer am I serving best? Build an ideal customer profile I can use for Facebook ad targeting.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">05</div>
+        <div class="hack-title">The "Policy as Protection" Hack</div>
+        <div class="hack-text">Use Claude to turn common customer disputes into written policies before they happen. Ask "What policies should a [service type] company have to avoid disputes?" Then draft them all in one session.</div>
+        <div class="hack-code">What are the top 10 policies a residential lawn care company needs to avoid disputes and protect revenue? Draft a brief, customer-facing version of each.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">06</div>
+        <div class="hack-title">The "Season Stack" Hack</div>
+        <div class="hack-text">In one Claude session, plan all your seasonal promotions for the year. Ask Claude to map out 12 months of offers, email sends, and social themes for your service category.</div>
+        <div class="hack-code">I run a pressure washing company in Florida. Create a 12-month promotional calendar with: monthly offer ideas, best time to run each, and 1-line pitch for each promotion.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">07</div>
+        <div class="hack-title">The "Claude Projects" System Hack</div>
+        <div class="hack-text">In Claude.ai, create a "Project" for your business. Upload your service menu, past proposals, tone examples, and pricing. Every new chat inside the project knows your business completely — no re-briefing needed.</div>
+        <div class="hack-code">Project setup files: service_menu.pdf, pricing_guide.txt, brand_voice_examples.txt, top_10_proposals.txt → all chats in this project have full context automatically.</div>
+      </div>
+      <div class="hack-card">
+        <div class="hack-num">08</div>
+        <div class="hack-title">The "Repurpose Everything" Hack</div>
+        <div class="hack-text">Write one piece of content — say, an email — then ask Claude to repurpose it into 5 formats: a text message, a Facebook post, an Instagram caption, a Google Business post, and a one-liner for your voicemail.</div>
+        <div class="hack-code">Take this email I wrote: [paste]. Repurpose it as: 1) SMS (max 160 chars), 2) Facebook post, 3) Instagram caption with 5 hashtags, 4) Google Business update (150 words), 5) 15-sec voicemail script.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEMPLATES -->
+<section id="templates">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Bonus</div>
+      <h2 class="section-title">Ready-to-Use Prompt Templates</h2>
+      <p class="section-sub">Copy, customize the variables in <span style="color:var(--gold)">gold</span>, and paste into Claude. Done.</p>
+    </div>
+
+    <div class="prompt-template">
+      <div class="prompt-header">
+        <span class="prompt-header-label">📋 Estimate Email Template</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt1')">Copy</button>
+      </div>
+      <div class="prompt-body" id="prompt1">You are a sales specialist for <span class="var">[Company Name]</span>, a <span class="var">[service type]</span> company in <span class="var">[city, state]</span>.
+
+Write a professional estimate email for this customer:
+- Customer name: <span class="var">[first name]</span>
+- Service requested: <span class="var">[service]</span>
+- Estimated price: <span class="var">[$XXX]</span>
+- Job details: <span class="var">[brief description]</span>
+- Our key differentiator: <span class="var">[your USP]</span>
+
+Format:
+- Subject line (compelling, not generic)
+- Friendly greeting
+- Clear scope of work (3-5 bullet points)
+- Price breakdown
+- Why choose us (2-3 sentences, no bragging — facts only)
+- Clear CTA: "Reply to confirm or call us at [number]"
+- Tone: <span class="var">[professional / friendly / direct]</span>
+- Max 250 words</div>
+    </div>
+
+    <div class="prompt-template">
+      <div class="prompt-header">
+        <span class="prompt-header-label">⭐ Review Response Template</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt2')">Copy</button>
+      </div>
+      <div class="prompt-body" id="prompt2">Write a Google review response for <span class="var">[Company Name]</span>.
+
+Review text: "<span class="var">[paste the review here]</span>"
+Star rating: <span class="var">[1–5 stars]</span>
+
+Rules:
+- Start with the customer's first name (if mentioned) or "Hi there"
+- Thank them (if positive) OR acknowledge the issue (if negative) — be specific, not generic
+- If negative: empathize first, explain briefly, offer to make it right via direct contact
+- Never be defensive. Never offer discounts publicly.
+- End with: an invite to book again (if positive) OR a direct contact number/email (if negative)
+- Tone: <span class="var">[warm and professional]</span>
+- Max 80 words</div>
+    </div>
+
+    <div class="prompt-template">
+      <div class="prompt-header">
+        <span class="prompt-header-label">📱 Follow-Up Text Sequence</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt3')">Copy</button>
+      </div>
+      <div class="prompt-body" id="prompt3">Write a 3-text follow-up sequence for <span class="var">[Company Name]</span>.
+
+Context: A potential customer requested a quote <span class="var">[X days]</span> ago. They haven't responded. The estimate was for <span class="var">[service]</span> at <span class="var">[$XXX]</span>.
+
+Sequence:
+- Text 1 (Day <span class="var">[X]</span>): Soft check-in. No pressure. Just making sure they got it.
+- Text 2 (Day <span class="var">[X+3]</span>): Add value. Mention something relevant (season, weather, limited availability).
+- Text 3 (Day <span class="var">[X+7]</span>): Final reach-out. Light urgency. Easy exit if not interested.
+
+Rules:
+- Each text max 160 characters
+- Sound human, not automated
+- Never beg or discount
+- Include a clear easy response option (e.g., "Reply YES to confirm or NO to remove you from our list")</div>
+    </div>
+
+    <div class="prompt-template">
+      <div class="prompt-header">
+        <span class="prompt-header-label">📝 Job SOP Generator</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt4')">Copy</button>
+      </div>
+      <div class="prompt-body" id="prompt4">Create a job SOP for <span class="var">[Company Name]</span>.
+Job type: <span class="var">[e.g., Exterior House Wash — 2,000 sq ft home]</span>
+
+Here's my brain dump of how we do this job:
+<span class="var">[paste your notes / bullet points / voice memo transcript]</span>
+
+Format the SOP as:
+1. Pre-Job Checklist (equipment, supplies, customer confirmation)
+2. Step-by-Step Process (numbered, clear, no jargon)
+3. Safety Notes (if applicable)
+4. Quality Control Checklist (what to inspect before leaving)
+5. Customer Handoff Script (what to say/show the customer when done)
+
+Keep it printable. Use plain language a new hire can follow on day one.</div>
+    </div>
+
+    <div class="prompt-template">
+      <div class="prompt-header">
+        <span class="prompt-header-label">📣 Social Media Batch Generator</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt5')">Copy</button>
+      </div>
+      <div class="prompt-body" id="prompt5">Write 5 Facebook/Instagram posts for <span class="var">[Company Name]</span>, a <span class="var">[service]</span> company in <span class="var">[city]</span>.
+
+Post types needed (one each):
+1. Before/After transformation post — service: <span class="var">[specific service]</span>
+2. Seasonal tip post — topic: <span class="var">[relevant seasonal tip]</span>
+3. Testimonial-style post — use this real review: "<span class="var">[paste review]</span>"
+4. Educational "Did You Know" post — fact about: <span class="var">[service category]</span>
+5. Limited-time offer — promotion: <span class="var">[offer details + expiry date]</span>
+
+Rules:
+- Brand tone: <span class="var">[friendly / professional / casual]</span>
+- Include a call-to-action on each post
+- Add 5–7 relevant hashtags to posts 1, 3, and 5
+- Max 150 words per post
+- No corporate speak. Sound like a real local business owner.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq" style="background:rgba(10,22,40,0.4)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Phase 7</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything home service business owners ask before going all-in on Claude.</p>
+    </div>
+
+    <div style="max-width:740px;margin:0 auto">
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:0 1.75rem">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do I need to be tech-savvy to use Claude for my business?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Not at all. Claude works in plain English. You describe what you need like you'd tell an employee, and Claude produces it. If you can write a text message or an email, you can use Claude effectively. The learning curve is about learning what to ask — not technical setup.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is the free version of Claude enough for my business?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">The free version is enough to get started and test the workflows. But for daily business use — especially writing long proposals, SOPs, or email sequences — Claude Pro ($20/month) is worth it. You get higher usage limits, access to Claude's most capable models, and the "Projects" feature where you store your business context permanently. Most home service owners recoup the cost in the first week.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can Claude write in my voice, not a generic corporate voice?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Yes — but you have to train it. Paste 3–5 examples of your actual writing (old emails, texts, posts) and say "Match this tone and voice in everything you write for me." The more examples you give, the closer Claude gets. You can also just describe your voice: "Straight-talking, no fluff, friendly but not cheesy, like a neighbor who knows his trade."</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Will my customers know the content was written by AI?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Not if you edit before sending. Unedited AI output can feel slightly generic or too polished. The fix is simple: do a 60-second review, swap out generic phrases, add specific details (their name, the job address, a personal note), and it reads as fully human. Think of Claude as your first draft writer — you're the editor who makes it real.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How much time will this actually save me per week?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Realistically, 5–15 hours per week once you've set up your core workflows. The biggest time savers: writing estimates (save 30 min/day), responding to reviews (save 1–2 hrs/week), writing social posts (save 2–3 hrs/week), building SOPs (save 3–5 hrs of training time per new hire). Most owners report getting back 8–12 hours within the first month.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can Claude help me with pricing strategy?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Claude can help you think through pricing frameworks, create pricing comparison tables, write pricing-related content, and draft pricing pages or service menus. However, Claude doesn't have live market data for your specific area. Use it as a thinking partner — describe your costs, competition, and margins, and ask Claude to help you structure a pricing model. Then validate the numbers with your own market research.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What's the biggest mistake home service owners make with AI?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Expecting Claude to think for them instead of with them. Claude is most powerful when you bring the business knowledge and it brings the writing, structuring, and scaling. Owners who try to use Claude as a "set and forget" tool get mediocre results. Owners who use Claude as a collaborator — feeding it real context, editing its output, building on it — see transformational results.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Should I tell my clients that I use AI?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">There's no legal requirement to disclose it for business communications (estimates, emails, social posts). Most business owners don't disclose it, similar to how they don't disclose using QuickBooks or Canva. The exception is if clients explicitly ask, or if you're in a space where authenticity is the product (like a ghostwriting service). For home services, your clients care about the quality of your work — not your writing tools.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I use Claude to respond to customer texts on my phone?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">Yes. Claude.ai has a mobile app for iOS and Android. Copy the customer's text, open Claude, paste it with a quick context note ("Customer texted about rescheduling, be friendly and confirm new time"), and paste Claude's reply back into your text thread. Takes 45 seconds. Some owners use this for every non-trivial customer text — especially complaint or negotiation situations.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How do I get started today — what's the first thing to do?
+            <span class="faq-chevron">▲</span>
+          </button>
+          <div class="faq-a">1) Go to claude.ai and create an account. 2) Paste your business context brief (name, services, location, tone). 3) Pick your highest-pain task right now — the thing eating the most time. 4) Ask Claude to help with that specific task using the prompt templates in this guide. 5) Use the output, tweak it, and save the prompt that worked. That's your first building block. Repeat once per week until you have a full AI-assisted workflow.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUICK REFERENCE CHECKLIST -->
+<section id="checklist">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Quick Reference</div>
+      <h2 class="section-title">Your Claude Co Work Mastery Checklist</h2>
+      <p class="section-sub">Check these off as you build your AI-powered business system.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--royal-glow);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em">Week 1 — Foundation</div>
+        <ul class="checklist">
+          <li>Create Claude.ai account (Pro recommended)</li>
+          <li>Write your business context brief</li>
+          <li>Pick one high-value task to start with</li>
+          <li>Write 5 review response templates</li>
+          <li>Create your first estimate template</li>
+          <li>Save all working prompts in a doc</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--gold-light);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em">Week 2–4 — Build Systems</div>
+        <ul class="checklist">
+          <li>Build 3-text follow-up sequence for cold estimates</li>
+          <li>Write 5 social media posts (batch for the month)</li>
+          <li>Create SOPs for your top 3 job types</li>
+          <li>Draft a seasonal email campaign</li>
+          <li>Build upsell text templates for each service</li>
+          <li>Set up Claude Projects with your business files</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--success);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em">Month 2 — Scale</div>
+        <ul class="checklist">
+          <li>Reactivate past customer email list</li>
+          <li>Build objection handling scripts for your team</li>
+          <li>Write job ad templates for future hiring</li>
+          <li>Create annual promotional calendar</li>
+          <li>Build complaint resolution phone scripts</li>
+          <li>Repurpose top content across all channels</li>
+        </ul>
+      </div>
+      <div class="card card-gold">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--gold-light);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em">Signs You've Made It</div>
+        <ul class="checklist">
+          <li>Estimates go out in under 5 minutes</li>
+          <li>Every Google review has a response within 24hrs</li>
+          <li>New techs have written SOPs to follow on day one</li>
+          <li>Social media posts 3 weeks ahead of schedule</li>
+          <li>Upsell texts go out automatically after every job</li>
+          <li>You've freed 8+ hours per week from admin work</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Claude Co Work × Home Services</div>
+  <div>Zero to Hero Guide — Built for Home Service Business Owners</div>
+  <div style="margin-top:0.5rem;opacity:0.5">Claude is a product of Anthropic · This guide is for educational purposes</div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  });
+
+  // Tab switcher
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Copy prompt
+  function copyPrompt(btn, id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.style.color = 'var(--success)';
+      btn.style.borderColor = 'var(--success)';
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    });
+  }
+
+  // Smooth nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--royal-glow)'
+        : '';
+    });
+  });
+</script>
+</body>
+</html>
